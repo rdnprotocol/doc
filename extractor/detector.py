@@ -5,12 +5,12 @@ from typing import Dict, Optional
 from extractor.utils import DATE_REGEX, ORGANIZATION_KEYWORDS, get_pdf_files, safe_extract_text
 
 LETTERHEAD_MARKERS = [
-    "нийслэлийн засаг даргын хэрэгжүүлэгч агентлаг",
-    "хяналт шалгалтын газар",
-    "наадамчдын зам 1200",
-    "улаанбаатар хот, 17100",
-    "7011-8040",
-    "www.standard.ub.gov.mn",
+    "хан-уул дүүргийн",
+    "засаг даргын тамгын газар",
+    "чингисийн өргөн чөлөө",
+    "улаанбаатар хот, 17042",
+    "7777 1965",
+    "khanuul.mn",
 ]
 
 
@@ -60,7 +60,13 @@ def _score(signals: Dict[str, bool]) -> int:
     return score
 
 
+MAX_FILE_SIZE = 1 * 1024 * 1024  # 1 MB
+
+
 def detect_official_document(pdf_path: Path) -> Optional[DetectionResult]:
+    if pdf_path.stat().st_size > MAX_FILE_SIZE:
+        return None
+
     text = safe_extract_text(pdf_path, max_pages=2)
     if not text:
         return None
