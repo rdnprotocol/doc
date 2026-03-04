@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Output
+output/
+
+# xmon.mn related files
+XMON_API_DOCUMENTATION.md
+EXPLORATION_SUMMARY.md
+xmon_*.json
+xmon_*.html
+explore_xmon*.py
+test_xmon_api.ps1
+
+# Test/debug scripts
+test_api*.py
+test_api*.ps1
+
+# IDE
+.vscode/
+.idea/
